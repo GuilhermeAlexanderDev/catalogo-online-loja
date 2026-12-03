@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Catálogo de produtos: adega, tabacaria, distribuidora e roupas.">
+  <title>Catálogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1 id="store-name" class="brand">Catálogo</h1>
+      <a class="admin-link" href="login.html">Área restrita</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav id="filters" class="filters" aria-label="Filtrar por categoria"></nav>
+    <p id="status" class="status" role="status">Carregando produtos…</p>
+    <section id="grid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <noscript><p class="status">Ative o JavaScript para ver o catálogo.</p></noscript>
+  <script type="module" src="js/catalog.js"></script>
+</body>
+</html>
