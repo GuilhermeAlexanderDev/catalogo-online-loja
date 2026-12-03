@@ -10,7 +10,8 @@ export const firebaseConfig = {
   appId: "SEU_APP_ID"
 };
 */
-const firebaseConfig = {
+
+export const firebaseConfig = {
   apiKey: "AIzaSyBwf1bCDBxcXoz2Ujd7l75_wgCZKE7ntek",
   authDomain: "catalogo-online-loja.firebaseapp.com",
   projectId: "catalogo-online-loja",
