@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Catálogo de produtos: adega, tabacaria, distribuidora e roupas.">
+  <meta name="description" content="Catálogo de produtos com ofertas e preços.">
   <title>Catálogo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,18 +11,31 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div id="announcement" class="announcement" hidden></div>
+
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap bar">
       <h1 id="store-name" class="brand">Catálogo</h1>
-      <a class="admin-link" href="login.html">Área restrita</a>
+
+      <div class="search">
+        <label for="search" class="sr-only">Buscar produtos</label>
+        <input id="search" type="search" placeholder="Buscar produtos" autocomplete="off">
+      </div>
+
+      <a id="wa-btn" class="wa" target="_blank" rel="noopener noreferrer" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/></svg>
+        <span>WhatsApp</span>
+      </a>
     </div>
+    <nav id="tabs" class="wrap tabs" aria-label="Categorias"></nav>
   </header>
 
   <main class="wrap">
-    <nav id="filters" class="filters" aria-label="Filtrar por categoria"></nav>
     <p id="status" class="status" role="status">Carregando produtos…</p>
     <section id="grid" class="grid" aria-live="polite"></section>
   </main>
+
+  <footer class="footer"><div class="wrap"><span id="footer-text"></span> <a href="login.html">Área restrita</a></div></footer>
 
   <noscript><p class="status">Ative o JavaScript para ver o catálogo.</p></noscript>
   <script type="module" src="js/catalog.js"></script>

@@ -1,14 +1,12 @@
-export const CATEGORIES = [
-  { id: "adega", label: "Adega" },
-  { id: "tabacaria", label: "Tabacaria" },
-  { id: "distribuidora", label: "Distribuidora" },
-  { id: "roupas", label: "Roupas" }
+// Categorias iniciais. Usadas para popular o Firestore na 1ª visita ao painel
+// e como alternativa no catálogo enquanto a coleção "categories" estiver vazia.
+export const DEFAULT_CATEGORIES = [
+  { id: "adega", name: "Adega" },
+  { id: "tabacaria", name: "Tabacaria" },
+  { id: "distribuidora", name: "Distribuidora" },
+  { id: "roupas", name: "Roupas" },
+  { id: "outras", name: "Outras" }
 ];
-
-export function categoryLabel(id) {
-  const c = CATEGORIES.find((x) => x.id === id);
-  return c ? c.label : "Outros";
-}
 
 // Cria elementos sem innerHTML. Todo texto entra via textContent.
 export function el(tag, { className, text, attrs, on } = {}, ...children) {
@@ -27,8 +25,8 @@ export function formatPrice(value) {
   return Number.isFinite(n) ? brl.format(n) : "—";
 }
 
-// Aceita apenas URLs http(s); qualquer outra coisa vira null.
-export function safeImageUrl(value) {
+// Aceita apenas URLs http(s); qualquer outra coisa (javascript:, data:…) vira null.
+export function safeHttpUrl(value) {
   try {
     const u = new URL(String(value || "").trim());
     return u.protocol === "https:" || u.protocol === "http:" ? u.href : null;
@@ -37,11 +35,34 @@ export function safeImageUrl(value) {
   }
 }
 
-// Monta <img> com fallback; retorna null se a URL não for válida.
 export function buildImage(url, alt) {
-  const safe = safeImageUrl(url);
+  const safe = safeHttpUrl(url);
   if (!safe) return null;
   const img = el("img", { attrs: { src: safe, alt: alt || "", loading: "lazy", referrerpolicy: "no-referrer" } });
   img.addEventListener("error", () => img.remove(), { once: true });
   return img;
+}
+
+export function discountPercent(price, sale) {
+  const p = Number(price), s = Number(sale);
+  if (!(p > 0) || !(s > 0) || s >= p) return 0;
+  return Math.max(1, Math.round((1 - s / p) * 100));
+}
+
+export const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+export function slugify(name) {
+  return norm(name).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+}
+
+// "" = vazio; null = inválido; senão só dígitos com DDI (ex.: 5511912345678).
+export function normalizeWhatsapp(input) {
+  let d = String(input || "").replace(/\D/g, "").replace(/^0+/, "");
+  if (!d) return "";
+  if (d.length === 10 || d.length === 11) d = "55" + d;
+  return d.length >= 12 && d.length <= 15 ? d : null;
+}
+
+export function whatsappLink(digits, message) {
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }

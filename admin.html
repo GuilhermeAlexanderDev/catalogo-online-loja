@@ -12,58 +12,145 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap">
+    <div class="wrap admin-bar">
       <h1 class="brand">Painel</h1>
       <div class="header-actions">
         <a class="admin-link" href="index.html">Ver catálogo</a>
-        <button id="logout" class="btn" type="button">Sair</button>
+        <button id="logout" class="btn small" type="button">Sair</button>
       </div>
     </div>
+    <nav class="wrap tabs" role="tablist" aria-label="Seções do painel">
+      <button class="tab" role="tab" data-tab="products" aria-selected="true" type="button">Produtos</button>
+      <button class="tab" role="tab" data-tab="categories" aria-selected="false" type="button">Categorias</button>
+      <button class="tab" role="tab" data-tab="appearance" aria-selected="false" type="button">Cores</button>
+      <button class="tab" role="tab" data-tab="store" aria-selected="false" type="button">Loja e WhatsApp</button>
+    </nav>
   </header>
 
-  <main class="wrap admin-layout">
-    <section class="panel">
-      <h2 id="form-title">Novo produto</h2>
-      <form id="product-form" novalidate>
-        <input type="hidden" id="product-id">
+  <main class="wrap admin-main">
 
-        <label for="name">Nome</label>
-        <input id="name" type="text" maxlength="120" required>
+    <!-- PRODUTOS -->
+    <div id="tab-products" class="admin-layout" role="tabpanel">
+      <section class="panel">
+        <h2 id="form-title">Novo produto</h2>
+        <form id="product-form" novalidate>
+          <input type="hidden" id="product-id">
 
-        <label for="description">Descrição</label>
-        <textarea id="description" rows="3" maxlength="500"></textarea>
+          <label for="name">Nome</label>
+          <input id="name" type="text" maxlength="120" required>
 
-        <label for="price">Preço (R$)</label>
-        <input id="price" type="number" min="0" step="0.01" inputmode="decimal" required>
+          <label for="description">Descrição <span class="muted">(opcional)</span></label>
+          <textarea id="description" rows="3" maxlength="500"></textarea>
 
-        <label for="image">URL da imagem</label>
-        <input id="image" type="url" placeholder="https://…">
+          <div class="two">
+            <div>
+              <label for="price">Preço (R$)</label>
+              <input id="price" type="number" min="0" step="0.01" inputmode="decimal" required>
+            </div>
+            <div>
+              <label for="salePrice">Preço com desconto <span class="muted">(opcional)</span></label>
+              <input id="salePrice" type="number" min="0" step="0.01" inputmode="decimal">
+            </div>
+          </div>
 
-        <label for="category">Categoria</label>
-        <select id="category" required></select>
+          <label for="buyUrl">Link de compra (botão “Comprar”)</label>
+          <input id="buyUrl" type="url" placeholder="https://…" required>
 
-        <p id="form-msg" class="error" role="alert" hidden></p>
-        <div class="row">
-          <button id="save" class="btn primary" type="submit">Salvar produto</button>
-          <button id="cancel" class="btn" type="button" hidden>Cancelar edição</button>
+          <label for="image">URL da imagem <span class="muted">(opcional)</span></label>
+          <input id="image" type="url" placeholder="https://…">
+
+          <label for="category">Categoria</label>
+          <select id="category" required></select>
+
+          <p id="form-msg" class="error" role="alert" hidden></p>
+          <div class="row">
+            <button id="save" class="btn primary" type="submit">Salvar produto</button>
+            <button id="cancel" class="btn" type="button" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Produtos <span id="count" class="muted"></span></h2>
+        <p id="list-status" class="status" role="status">Carregando…</p>
+        <ul id="list" class="admin-list"></ul>
+      </section>
+    </div>
+
+    <!-- CATEGORIAS -->
+    <div id="tab-categories" class="narrow" role="tabpanel" hidden>
+      <section class="panel">
+        <h2>Categorias</h2>
+        <form id="category-form" class="inline-form" novalidate>
+          <div>
+            <label for="cat-name">Nova categoria</label>
+            <input id="cat-name" type="text" maxlength="40" placeholder="Ex.: Bebidas">
+          </div>
+          <button class="btn primary" type="submit">Adicionar</button>
+        </form>
+        <p id="cat-msg" class="error" role="alert" hidden></p>
+        <ul id="cat-list" class="admin-list spaced"></ul>
+      </section>
+    </div>
+
+    <!-- CORES -->
+    <div id="tab-appearance" class="admin-layout" role="tabpanel" hidden>
+      <section class="panel">
+        <h2>Cores da loja</h2>
+        <form id="theme-form" novalidate>
+          <div class="colors">
+            <div><label for="c-background">Fundo</label><input id="c-background" type="color" value="#FFFFFF"></div>
+            <div><label for="c-text">Texto</label><input id="c-text" type="color" value="#000000"></div>
+            <div><label for="c-primary">Cor do site</label><input id="c-primary" type="color" value="#000000"></div>
+            <div><label for="c-accent">Destaque (desconto)</label><input id="c-accent" type="color" value="#000000"></div>
+          </div>
+          <p class="hint">A cor do site é usada no nome da loja, botões e barra de aviso. O destaque aparece no preço com desconto e no selo de porcentagem.</p>
+          <ul id="theme-warn" class="warn" hidden></ul>
+          <p id="theme-msg" class="status-inline" role="status"></p>
+          <div class="row">
+            <button class="btn primary" type="submit">Salvar cores</button>
+            <button id="theme-reset" class="btn" type="button">Voltar para preto e branco</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Pré-visualização</h2>
+        <div id="preview" class="preview">
+          <div class="pv-ann">Frete grátis acima de R$ 99</div>
+          <div class="pv-head"><strong class="pv-brand">Sua loja</strong><span class="pv-tab on">Todos</span><span class="pv-tab">Categoria</span></div>
+          <div class="pv-body">
+            <div class="pv-card">
+              <div class="pv-img"><span class="pv-tag">-20%</span></div>
+              <div class="pv-name">Produto de exemplo</div>
+              <div><b class="pv-sale">R$ 79,90</b> <s class="pv-old">R$ 99,90</s></div>
+              <div class="pv-cta">Comprar</div>
+            </div>
+          </div>
         </div>
-      </form>
+      </section>
+    </div>
 
-      <hr>
-      <h2>Nome da loja</h2>
-      <form id="settings-form" novalidate>
-        <label for="store">Nome exibido no catálogo</label>
-        <input id="store" type="text" maxlength="60">
-        <p id="settings-msg" class="status-inline" role="status"></p>
-        <button class="btn" type="submit">Salvar nome</button>
-      </form>
-    </section>
+    <!-- LOJA -->
+    <div id="tab-store" class="narrow" role="tabpanel" hidden>
+      <section class="panel">
+        <h2>Loja e WhatsApp</h2>
+        <form id="store-form" novalidate>
+          <label for="store">Nome da loja</label>
+          <input id="store" type="text" maxlength="60">
 
-    <section class="panel">
-      <h2>Produtos <span id="count" class="muted"></span></h2>
-      <p id="list-status" class="status" role="status">Carregando…</p>
-      <ul id="list" class="admin-list"></ul>
-    </section>
+          <label for="whatsapp">WhatsApp <span class="muted">(botão no cabeçalho)</span></label>
+          <input id="whatsapp" type="tel" inputmode="tel" placeholder="(11) 91234-5678">
+          <p class="hint">Com DDD. Deixe em branco para esconder o botão.</p>
+
+          <label for="announcement">Aviso no topo <span class="muted">(opcional)</span></label>
+          <input id="announcement" type="text" maxlength="120" placeholder="Ex.: Entrega no mesmo dia na sua região">
+
+          <p id="store-msg" class="status-inline" role="status"></p>
+          <button class="btn primary" type="submit">Salvar</button>
+        </form>
+      </section>
+    </div>
   </main>
 
   <script type="module" src="js/admin.js"></script>
