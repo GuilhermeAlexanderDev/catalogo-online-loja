@@ -1,10 +1,10 @@
 // Categorias iniciais. Usadas para popular o Firestore na 1ª visita ao painel
 // e como alternativa no catálogo enquanto a coleção "categories" estiver vazia.
 export const DEFAULT_CATEGORIES = [
-  { id: "adega", name: "Adega" },
-  { id: "tabacaria", name: "Tabacaria" },
-  { id: "distribuidora", name: "Distribuidora" },
-  { id: "roupas", name: "Roupas" },
+  //{ id: "adega", name: "Adega" },
+  //{ id: "tabacaria", name: "Tabacaria" },
+  //{ id: "distribuidora", name: "Distribuidora" },
+  //{ id: "roupas", name: "Roupas" },
   { id: "outras", name: "Outras" }
 ];
 
@@ -55,7 +55,7 @@ export function slugify(name) {
   return norm(name).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 }
 
-// "" = vazio; null = inválido; senão só dígitos com DDI (ex.: 5511912345678).
+// "" = vazio; null = inválido; senão só dígitos com DDI (ex.: 5511912345678 && 55XXXXXXXXXXX).
 export function normalizeWhatsapp(input) {
   let d = String(input || "").replace(/\D/g, "").replace(/^0+/, "");
   if (!d) return "";
